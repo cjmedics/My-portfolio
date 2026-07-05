@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Okehie Chijindu Samson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700;8..60,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a1512;
+    --panel: #10201b;
+    --line: rgba(242,239,228,0.09);
+    --text: #f2efe4;
+    --muted: #93a69a;
+    --life: #4fbf9f;
+    --web3: #f2a65a;
+    --ai: #5ec8d8;
+    --active: var(--life);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--ai); color:#08130f;}
+
+  .wrap{max-width:960px; margin:0 auto; padding:0 32px;}
+
+  #progress{
+    position:fixed; top:0; left:0; height:3px; width:100%;
+    background:var(--line); z-index:1000;
+  }
+  #progress-fill{
+    height:100%; width:0%;
+    background:var(--active);
+    transition:background 0.6s ease;
+  }
+
+  nav{
+    position:fixed; top:3px; left:0; right:0; z-index:900;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 32px;
+    transition:background 0.4s ease, backdrop-filter 0.4s ease, padding 0.4s ease, border-color 0.4s ease;
+    border-bottom:1px solid transparent;
+  }
+  nav.scrolled{
+    background:rgba(10,21,18,0.72);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    padding:14px 32px;
+    border-color:var(--line);
+  }
+  nav .brand{
+    font-family:'Source Serif 4', serif;
+    font-size:1.05rem;
+    font-weight:600;
+  }
+  nav ul{
+    display:flex; gap:28px; list-style:none;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.04em;
+  }
+  nav ul li a{
+    color:var(--muted);
+    position:relative;
+    padding-bottom:4px;
+    transition:color 0.25s ease;
+  }
+  nav ul li a::after{
+    content:'';
+    position:absolute; left:0; bottom:0;
+    width:0%; height:1px;
+    background:var(--active);
+    transition:width 0.3s ease, background 0.4s ease;
+  }
+  nav ul li a:hover{color:var(--text);}
+  nav ul li a:hover::after{width:100%;}
+  @media (max-width:640px){ nav ul{display:none;} }
+
+  .nav-right{
+    display:flex;
+    align-items:center;
+    gap:32px;
+  }
+
+  .handle{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.04em;
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    padding:6px 4px;
+    transition:color 0.3s ease;
+  }
+  .handle .bracket{
+    color:var(--active);
+    font-weight:600;
+    display:inline-block;
+    transition:color 0.4s ease, transform 0.3s ease;
+  }
+  .handle:hover .bracket:first-child{transform:translateX(-3px);}
+  .handle:hover .bracket:last-child{transform:translateX(3px);}
+  @media (max-width:640px){ .handle{font-size:11.5px;} }
+
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    overflow:hidden;
+  }
+  #net{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    opacity:0.55;
+  }
+  .hero-inner{
+    position:relative; z-index:2;
+  }
+  .hero .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:26px;
+    opacity:0;
+    animation:rise 0.8s ease forwards 0.1s;
+  }
+  h1{
+    font-family:'Source Serif 4', serif;
+    font-weight:700;
+    font-size:clamp(2.6rem, 7vw, 5.2rem);
+    line-height:1.02;
+    letter-spacing:-0.015em;
+    margin-bottom:26px;
+  }
+  h1 .line{display:block; overflow:hidden;}
+  h1 .line span{
+    display:inline-block;
+    transform:translateY(105%);
+    animation:rise 0.9s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  h1 .line:nth-child(1) span{animation-delay:0.15s;}
+  h1 .line:nth-child(2) span{animation-delay:0.28s;}
+
+  .hero p.tagline{
+    max-width:58ch;
+    font-size:1.1rem;
+    color:#d7d3c3;
+    opacity:0;
+    transform:translateY(16px);
+    animation:rise 0.9s ease forwards 0.55s;
+  }
+
+  .legend{
+    display:flex; gap:26px; flex-wrap:wrap;
+    margin-top:44px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--muted);
+    opacity:0;
+    transform:translateY(16px);
+    animation:rise 0.9s ease forwards 0.75s;
+  }
+  .legend .item{display:flex; align-items:center; gap:8px;}
+  .legend .dot{width:8px; height:8px; border-radius:50%;}
+  .legend .dot.life{background:var(--life);}
+  .legend .dot.web3{background:var(--web3);}
+  .legend .dot.ai{background:var(--ai);}
+
+  .scroll-cue{
+    position:absolute; bottom:40px; left:32px;
+    display:flex; align-items:center; gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--muted);
+    opacity:0;
+    transform:translateY(16px);
+    animation:rise 0.9s ease forwards 1s;
+    z-index:2;
+  }
+  .scroll-cue .bar{
+    width:1px; height:26px;
+    background:var(--muted);
+    position:relative;
+    overflow:hidden;
+  }
+  .scroll-cue .bar::after{
+    content:'';
+    position:absolute; top:-100%; left:0;
+    width:100%; height:100%;
+    background:var(--text);
+    animation:drip 1.8s ease infinite;
+  }
+  @keyframes drip{
+    0%{top:-100%;}
+    60%{top:100%;}
+    100%{top:100%;}
+  }
+  @keyframes rise{ to{opacity:1; transform:translateY(0);} }
+
+  .stats{
+    padding:70px 0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+  }
+  .stat{text-align:left;}
+  .stat .num{
+    font-family:'Source Serif 4', serif;
+    font-weight:700;
+    font-size:clamp(1.8rem,4vw,2.6rem);
+    color:var(--text);
+  }
+  .stat .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--muted);
+    margin-top:6px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  @media (max-width:700px){ .stats{grid-template-columns:repeat(2,1fr); row-gap:36px;} }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity 0.8s cubic-bezier(.22,1,.36,1), transform 0.8s cubic-bezier(.22,1,.36,1);
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  section{
+    padding:110px 0;
+    border-bottom:1px solid var(--line);
+    scroll-margin-top:80px;
+  }
+  section:last-of-type{border-bottom:none;}
+
+  .section-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:16px;
+    display:flex; align-items:center; gap:10px;
+  }
+
+  h2{
+    font-family:'Source Serif 4', serif;
+    font-weight:600;
+    font-size:clamp(1.8rem,3.4vw,2.6rem);
+    margin-bottom:28px;
+  }
+
+  .profile p{ max-width:66ch; color:#d7d3c3; font-size:1.08rem; }
+
+  .tags{display:flex; flex-wrap:wrap; gap:12px;}
+  .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    padding:9px 16px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    color:var(--muted);
+    background:var(--panel);
+    transition:border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  }
+  .tag:hover{ border-color:var(--active); color:var(--text); transform:translateY(-2px); }
+
+  .log{position:relative; padding-left:6px;}
+  .rail{ position:absolute; left:6px; top:6px; bottom:6px; width:1px; background:var(--line); }
+  .rail-fill{
+    position:absolute; left:0; top:0; width:100%; height:0%;
+    background:linear-gradient(var(--life), var(--web3), var(--ai));
+    transition:height 1.4s cubic-bezier(.22,1,.36,1);
+  }
+  .entry{ position:relative; padding:0 0 46px 40px; }
+  .entry:last-child{padding-bottom:0;}
+  .rail-dot{
+    position:absolute; left:1px; top:6px; width:11px; height:11px;
+    border-radius:50%; background:var(--bg); border:2px solid var(--muted);
+    transition:border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+  .entry.in .rail-dot.life{border-color:var(--life); box-shadow:0 0 12px rgba(79,191,159,0.5);}
+  .entry.in .rail-dot.web3{border-color:var(--web3); box-shadow:0 0 12px rgba(242,166,90,0.5);}
+  .entry.in .rail-dot.ai{border-color:var(--ai); box-shadow:0 0 12px rgba(94,200,216,0.5);}
+
+  .entry-role{font-weight:600; font-size:1.08rem;}
+  .entry-org{color:var(--muted); font-size:0.95rem; margin-top:2px;}
+  .entry-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; color:var(--muted); margin-top:8px; display:inline-block;
+  }
+  .entry ul{ margin:14px 0 0; padding-left:18px; color:#d7d3c3; font-size:0.96rem; }
+  .entry li{margin-bottom:7px;}
+  .entry li::marker{color:var(--muted);}
+
+  .cred-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  @media (max-width:640px){ .cred-grid{grid-template-columns:1fr;} }
+  .cred{
+    border:1px solid var(--line); background:var(--panel); border-radius:10px;
+    padding:20px 22px; transition:transform 0.3s ease, border-color 0.3s ease;
+  }
+  .cred:hover{transform:translateY(-3px); border-color:var(--active);}
+  .cred .k{font-weight:600; font-size:0.98rem;}
+  .cred .v{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--muted); margin-top:6px; }
+
+  .contact{ display:flex; flex-direction:column; align-items:flex-start; gap:18px; }
+  .contact .big{
+    font-family:'Source Serif 4', serif; font-weight:700;
+    font-size:clamp(2rem,5vw,3.4rem); line-height:1.1;
+  }
+  .contact a.mail{
+    font-family:'IBM Plex Mono', monospace; font-size:15px; color:var(--ai);
+    border-bottom:1px solid rgba(94,200,216,0.4); padding-bottom:3px;
+    transition:border-color 0.3s ease, color 0.3s ease;
+  }
+  .contact a.mail:hover{border-color:var(--ai); color:var(--text);}
+
+  footer{
+    padding:40px 32px 60px; text-align:center;
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"><div id="progress-fill"></div></div>
+
+<nav id="nav">
+  <div class="brand">Okehie Samson</div>
+  <div class="nav-right">
+    <ul>
+      <li><a href="#profile">Profile</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#credentials">Credentials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="handle"><span class="bracket">[</span>Samson Damian<span class="bracket">]</span></div>
+  </div>
+</nav>
+
+<header class="hero">
+  <canvas id="net"></canvas>
+  <div class="wrap hero-inner">
+    <div class="eyebrow">Biochemistry. Web3 operations. AI evaluation.</div>
+    <h1>
+      <span class="line"><span>Okehie Chijindu</span></span>
+      <span class="line"><span>Samson</span></span>
+    </h1>
+    <p class="tagline">I run community and operations for blockchain builders, ship DeFi and privacy layer products from concept to launch, and write the ground truth science that AI labs test their models against.</p>
+    <div class="legend">
+      <div class="item"><span class="dot life"></span>Life Sciences</div>
+      <div class="item"><span class="dot web3"></span>Web3 &amp; DeFi</div>
+      <div class="item"><span class="dot ai"></span>AI Training &amp; Evaluation</div>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="bar"></div>Scroll</div>
+</header>
+
+<div class="wrap">
+  <section class="stats reveal">
+    <div class="stat"><div class="num" data-count="4000">0</div><div class="label">Attendees reached at flagship events</div></div>
+    <div class="stat"><div class="num" data-count="500">0</div><div class="label">Active learners taught</div></div>
+    <div class="stat"><div class="num" data-count="200">0</div><div class="label">Builders trained in boot camps</div></div>
+    <div class="stat"><div class="num" data-count="100">0</div><div class="label">Integrations at launch</div></div>
+  </section>
+
+  <section id="profile" class="profile">
+    <div class="reveal">
+      <div class="section-tag">Profile</div>
+      <h2>What I do</h2>
+      <p>I'm an operations, marketing, and research strategist who has spent the last few years building and scaling Web3 communities, running go to market for blockchain products, and managing the day to day of a crypto hub. In parallel, my biochemistry training grounds a second track of work: writing adversarial reasoning problems and curating ground truth datasets for frontier AI labs. Across both tracks the throughline is the same. Take a complex, technical domain and turn it into something rigorous, structured, and usable, whether that's by a community, a partner, or a model.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="reveal">
+      <div class="section-tag">Competencies</div>
+      <h2>Core skills</h2>
+      <div class="tags">
+        <span class="tag">Life Sciences &amp; Research</span>
+        <span class="tag">AI &amp; Computational Logic</span>
+        <span class="tag">Web3 &amp; DeFi Strategy</span>
+        <span class="tag">Community Building</span>
+        <span class="tag">Content Strategy &amp; Marketing</span>
+        <span class="tag">Go To Market Execution</span>
+        <span class="tag">Operations Management</span>
+        <span class="tag">AI Model Evaluation</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="reveal">
+      <div class="section-tag">Experience</div>
+      <h2>Career record</h2>
+    </div>
+    <div class="log">
+      <div class="rail"><div class="rail-fill" id="railFill"></div></div>
+
+      <div class="entry" data-tag="ai">
+        <span class="rail-dot ai"></span>
+        <div class="entry-role">Freelance AI Model Evaluator</div>
+        <div class="entry-org">Outlier, Remote</div>
+        <div class="entry-date">2024 to present</div>
+        <ul>
+          <li>Perform AI model evaluation with human in the loop feedback for an international AI training platform.</li>
+          <li>Assess model outputs for accuracy, reasoning quality, and alignment, feeding into model improvement cycles.</li>
+        </ul>
+      </div>
+
+      <div class="entry" data-tag="web3">
+        <span class="rail-dot web3"></span>
+        <div class="entry-role">Blockchain Educator</div>
+        <div class="entry-org">Crypto Evangelist Hub</div>
+        <div class="entry-date">February 2025 to present</div>
+        <ul>
+          <li>Deliver structured blockchain and DeFi education to a platform with over 500 active learners.</li>
+          <li>Teach DeFi fundamentals, blockchain technology, and practical Web3 application to beginner and intermediate students.</li>
+          <li>Develop curriculum and learning materials that simplify complex blockchain concepts.</li>
+        </ul>
+      </div>
+
+      <div class="entry" data-tag="life">
+        <span class="rail-dot life"></span>
+        <div class="entry-role">Freelance AI Training &amp; Computational Biology Specialist</div>
+        <div class="entry-org">Mercor, Remote</div>
+        <div class="entry-date">March 2025 to present</div>
+        <ul>
+          <li>Engineered adversarial "Model Breaker" problems in LaTeX to stress test LLM reasoning in biochemistry, targeting errors in enzyme kinetics and protein ligand binding affinity.</li>
+          <li>Led peer review and QA on AI generated scientific proofs, catching logical hallucinations in molecular pathways and correcting them with high density technical documentation.</li>
+          <li>Curated and annotated large scale biological datasets to provide ground truth for model training.</li>
+          <li>Developed multi constraint "Golden Answers" for frontier AI labs, holding to full scientific accuracy and rigorous chain of thought logic.</li>
+        </ul>
+      </div>
+
+      <div class="entry" data-tag="web3">
+        <span class="rail-dot web3"></span>
+        <div class="entry-role">Research Strategist &amp; Business Developer</div>
+        <div class="entry-org">EigenWatch, Blockchain Protocol</div>
+        <div class="entry-date">2025 to present</div>
+        <ul>
+          <li>Led research strategy and business development from ideation through MVP to mainnet launch.</li>
+          <li>Secured a strategic partnership with a Japanese accelerator organisation, raising EigenWatch's international visibility and credibility.</li>
+          <li>Expanded the project's footprint within the DeFi ecosystem, positioning it as a notable emerging protocol.</li>
+        </ul>
+      </div>
+
+      <div class="entry" data-tag="web3">
+        <span class="rail-dot web3"></span>
+        <div class="entry-role">Facility &amp; Operations Manager</div>
+        <div class="entry-org">The Block Hive</div>
+        <div class="entry-date">January 2025 to present</div>
+        <ul>
+          <li>Oversee day to day facility and operations of a leading Web3 and crypto community hub.</li>
+          <li>Coordinate events, workshops, and community programmes for blockchain builders, developers, and educators.</li>
+          <li>Manage vendor relationships, space logistics, and operational workflows.</li>
+        </ul>
+      </div>
+
+      <div class="entry" data-tag="web3">
+        <span class="rail-dot web3"></span>
+        <div class="entry-role">Content Manager</div>
+        <div class="entry-org">Blockchain University of Nigeria, UNN</div>
+        <div class="entry-date">November 2024 to November 2025</div>
+        <ul>
+          <li>Organised flagship events with attendance over 4,000 students, establishing the group as a premier campus blockchain community.</li>
+          <li>Managed a content community of 400 plus active members, overseeing editorial calendars, content quality, and engagement strategy.</li>
+          <li>Facilitated partnerships with major blockchain brands, expanding the network and funding pipeline.</li>
+          <li>Ran developer and content boot camps that trained over 200 individuals.</li>
+        </ul>
+      </div>
+
+      <div class="entry" data-tag="web3">
+        <span class="rail-dot web3"></span>
+        <div class="entry-role">Marketing Manager</div>
+        <div class="entry-org">Mothrbox, Privacy Layer for Blockchain</div>
+        <div class="entry-date">8months</div>
+        <ul>
+          <li>Led go to market strategy from concept through MVP to public launch.</li>
+          <li>Managed and optimised distribution channels, growing visibility across the blockchain ecosystem.</li>
+          <li>Drove partnerships resulting in over 100 integrations at launch.</li>
+        </ul>
+      </div>
+
+      <div class="entry" data-tag="web3">
+        <span class="rail-dot web3"></span>
+        <div class="entry-role">Core Team Contributor</div>
+        <div class="entry-org">ETH Enugu, Ethereum Developer Community</div>
+        <div class="entry-date">2024 to 2025</div>
+        <ul>
+          <li>Helped organise the first Ethereum conference in Nigeria, drawing over 4,000 participants nationwide.</li>
+          <li>Coordinated logistics and communication for the event's core call team.</li>
+        </ul>
+      </div>
+
+      <div class="entry" data-tag="web3">
+        <span class="rail-dot web3"></span>
+        <div class="entry-role">Assistant African Lead &amp; Project Manager</div>
+        <div class="entry-org">Sandbox Africa</div>
+        <div class="entry-date">2024 to 2025</div>
+        <ul>
+          <li>Represented The Sandbox ecosystem as Assistant African Lead across the region.</li>
+          <li>Managed a game development project funded with over 6 million naira, overseeing planning, team coordination, and delivery.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="credentials">
+    <div class="reveal">
+      <div class="section-tag">Education &amp; Certifications</div>
+      <h2>Credentials</h2>
+      <div class="cred-grid">
+        <div class="cred"><div class="k">BS in Biochemistry</div><div class="v">University of Nigeria, UNN</div></div>
+        <div class="cred"><div class="k">Certificate in Marketing</div><div class="v">University of London</div></div>
+        <div class="cred"><div class="k">Certificate in Project Management</div><div class="v">&nbsp;</div></div>
+        <div class="cred"><div class="k">Certificate in Advanced AI Use</div><div class="v">&nbsp;</div></div>
+        <div class="cred"><div class="k">Certificate in Generative AI Proficiency</div><div class="v">&nbsp;</div></div>
+        <div class="cred"><div class="k">Certificate in Blockchain Technology</div><div class="v">&nbsp;</div></div>
+        <div class="cred"><div class="k">Certificate in Decentralised Finance</div><div class="v">&nbsp;</div></div>
+        <div class="cred"><div class="k">Diploma in Decentralised Finance</div><div class="v">&nbsp;</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="reveal contact">
+      <div class="section-tag">Contact</div>
+      <div class="big">Let's build something together.</div>
+      <a class="mail" href="mailto:OkehieSamson@gmail.com">OkehieSamson@gmail.com</a>
+    </div>
+  </section>
+</div>
+
+<footer>Okehie Chijindu Samson. Built to scroll, not to skim.</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  const progressFill = document.getElementById('progress-fill');
+
+  const sectionColors = [
+    { id: 'profile', color: 'var(--life)' },
+    { id: 'experience', color: 'var(--web3)' },
+    { id: 'credentials', color: 'var(--ai)' },
+    { id: 'contact', color: 'var(--life)' }
+  ];
+
+  function onScroll(){
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 40);
+
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (y / docHeight) * 100 : 0;
+    progressFill.style.width = pct + '%';
+
+    const railFill = document.getElementById('railFill');
+    const log = document.querySelector('.log');
+    if (log){
+      const rect = log.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const total = rect.height;
+      let filled = (vh * 0.75) - rect.top;
+      filled = Math.max(0, Math.min(filled, total));
+      railFill.style.height = (filled / total * 100) + '%';
+    }
+
+    let current = sectionColors[0];
+    sectionColors.forEach(s => {
+      const el = document.getElementById(s.id);
+      if (el){
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.2){
+          current = s;
+        }
+      }
+    });
+    document.documentElement.style.setProperty('--active', current.color);
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  const revealEls = document.querySelectorAll('.reveal, .entry');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  const counters = document.querySelectorAll('.num[data-count]');
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        const el = e.target;
+        const target = parseInt(el.dataset.count, 10);
+        const duration = 1400;
+        const start = performance.now();
+        function tick(now){
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.floor(eased * target) + '+';
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = target + '+';
+        }
+        requestAnimationFrame(tick);
+        counterIO.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(el => counterIO.observe(el));
+
+  const canvas = document.getElementById('net');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  const colors = ['#4fbf9f', '#f2a65a', '#5ec8d8'];
+
+  function resize(){
+    canvas.width = canvas.offsetWidth * devicePixelRatio;
+    canvas.height = canvas.offsetHeight * devicePixelRatio;
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.scale(devicePixelRatio, devicePixelRatio);
+  }
+
+  function initParticles(){
+    const count = Math.min(70, Math.floor(window.innerWidth / 18));
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * canvas.offsetWidth,
+      y: Math.random() * canvas.offsetHeight,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    }));
+  }
+
+  function step(){
+    ctx.clearRect(0, 0, canvas.offsetWidth, canvas.offsetHeight);
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > canvas.offsetWidth) p.vx *= -1;
+      if (p.y < 0 || p.y > canvas.offsetHeight) p.vy *= -1;
+    });
+    for (let i = 0; i < particles.length; i++){
+      for (let j = i + 1; j < particles.length; j++){
+        const a = particles[i], b = particles[j];
+        const dx = a.x - b.x, dy = a.y - b.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 130){
+          ctx.strokeStyle = 'rgba(147,166,154,' + (1 - dist / 130) * 0.35 + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+    }
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+    });
+    requestAnimationFrame(step);
+  }
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  resize();
+  initParticles();
+  if (!reduceMotion){
+    requestAnimationFrame(step);
+  } else {
+    step();
+  }
+  window.addEventListener('resize', () => { resize(); initParticles(); });
+</script>
+
+</body>
+</html>
